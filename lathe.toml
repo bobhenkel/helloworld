@@ -7,7 +7,8 @@ cache = "sticky"
 env = { CGO_ENABLED = "0" }
 commands = [
   "mkdir -p dist",
-  "go test -json ./... > test-results.json",
+  "[ -f go.mod ] || go mod init github.com/bobhenkel/helloworld",
+  "set -o pipefail; go test -json ./... | tee test-results.json",
   "go build -o dist/app .",
 ]
 artifacts = ["dist/app"]
